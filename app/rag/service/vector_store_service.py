@@ -1,5 +1,5 @@
 from app.config import settings
-from app.rag.embedding import embedding
+from app.rag.embedding import get_embedding
 
 # =========================
 # Chroma实现
@@ -13,7 +13,7 @@ class VectorStoreService:
 
         self.store_type = settings.VECTOR_STORE_TYPE
 
-        self.embeddings = embedding
+        self.embeddings = get_embedding()
 
         self.vector_store = self._init_store()
 

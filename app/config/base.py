@@ -31,7 +31,13 @@ class BaseConfig(BaseSettings):
     OLLAMA_BASE_URL: str = "http://127.0.0.1:11434"
     # Chat Model
     # LLM_MODEL: str = "qwen2:1.5b"
-    LLM_MODEL: str = "qwen3.8:27b"
+    LLM_MODEL: str = "qwen2:latest"
+    AGENT_MAX_ROUNDS: int = 4
+    AGENT_MAX_TOOL_CALLS: int = 8
+    AGENT_TIMEOUT_SECONDS: float = 180
+    TOOL_TIMEOUT_SECONDS: float = 15
+    WEB_SEARCH_TIMEOUT_SECONDS: int = 8
+    WEB_SEARCH_MAX_RESULTS: int = 5
     # Embedding Model
     EMBEDDING_MODEL: str = "BAAI/bge-m3"
     EMBEDDING_REVISION: str = "main"

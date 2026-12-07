@@ -1,0 +1,29 @@
+# Python and local tooling
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.idea/
+.vscode/
+
+# Local configuration
+.env
+.env.*
+!.env.example
+
+# Runtime data and downloaded models
+logs/
+chroma_db/
+data/
+uploads/
+model-dir/
+*.log
+*.log.*
+build/
+dist/
+*.egg-info/

@@ -24,10 +24,8 @@ async def chat(
         user=Depends(get_current_user)
 ):
 
-    # user里面就是token解析结果
-    print(user)
-
     return StreamingResponse(
         rag_chat_stream(req.question),
-        media_type="text/event-stream"
+        media_type="text/plain; charset=utf-8",
+        headers={"X-Accel-Buffering": "no", "Cache-Control": "no-cache"},
     )

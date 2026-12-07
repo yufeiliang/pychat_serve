@@ -1,0 +1,13 @@
+.venv
+.git
+.idea
+**/__pycache__
+model-dir
+data
+chroma_db
+logs
+.env
+**/.env
+**/.env.*
+uploads
+tests

@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from pydantic_settings import BaseSettings
 
 
@@ -28,9 +30,20 @@ class BaseConfig(BaseSettings):
     # Ollama
     OLLAMA_BASE_URL: str = "http://127.0.0.1:11434"
     # Chat Model
-    LLM_MODEL: str = "qwen2:1.5b"
+    # LLM_MODEL: str = "qwen2:1.5b"
+    LLM_MODEL: str = "qwen3.8:27b"
     # Embedding Model
-    EMBEDDING_MODEL: str = "bge-m3"
+    EMBEDDING_MODEL: str = "BAAI/bge-m3"
+    EMBEDDING_REVISION: str = "main"
+    EMBEDDING_MODEL_PATH: Path = Path("model-dir/bge-m3")
+
+    @property
+    def embedding_model_path(self) -> Path:
+        # Resolve relative paths against the project, not the launch directory.
+        path = self.EMBEDDING_MODEL_PATH.expanduser()
+        if not path.is_absolute():
+            path = Path(__file__).resolve().parents[2] / path
+        return path.resolve()
     # Temperature
     LLM_TEMPERATURE: float = 0.7
     # 最大召回数量

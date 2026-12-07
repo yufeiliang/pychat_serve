@@ -1,3 +1,5 @@
+from langchain_core.output_parsers import StrOutputParser
+
 from app.core.logger import logger
 from app.config import settings
 
@@ -47,7 +49,7 @@ async def rag_chat_stream(question: str):
     logger.info("开始调用LLM")
 
     # 流式输出
-    async for chunk in llm.astream(prompt):
+    async for chunk in (llm | StrOutputParser()).astream(prompt):
 
         if chunk:
             yield chunk

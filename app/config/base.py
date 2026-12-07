@@ -1,0 +1,60 @@
+from pydantic_settings import BaseSettings
+
+
+class BaseConfig(BaseSettings):
+    ENV: str = "dev"
+
+    PREFIX_HEAD: str = "/api"
+
+    APP_NAME: str = "rag-system"
+    DEBUG: bool = False
+
+    HOST: str = "0.0.0.0"
+    PORT: int = 8000
+
+    DB_URL: str = ("mysql+pymysql://root:123456@127.0.0.1:3306/rag_db")
+
+    REDIS_HOST: str = "127.0.0.1"
+
+    REDIS_PORT: int = 6379
+
+    REDIS_DB: int = 0
+
+    REDIS_PASSWORD: str = ""
+
+    # ========================= #
+    # AI 配置
+    # ========================= #
+    # Ollama
+    OLLAMA_BASE_URL: str = "http://127.0.0.1:11434"
+    # Chat Model
+    LLM_MODEL: str = "qwen2:1.5b"
+    # Embedding Model
+    EMBEDDING_MODEL: str = "bge-m3"
+    # Temperature
+    LLM_TEMPERATURE: float = 0.7
+    # 最大召回数量
+    RETRIEVAL_TOP_K: int = 3
+    # Chunk Size
+    CHUNK_SIZE: int = 500
+    # Chunk Overlap
+    CHUNK_OVERLAP: int = 50
+
+    UPLOAD_DIR: str = "uploads"
+
+    # 向量库类型
+    VECTOR_STORE_TYPE: str = "chroma"
+
+    # Chroma路径
+    CHROMA_PERSIST_DIR: str = "./data/chroma"
+
+    LOG_LEVEL: str = "INFO"
+
+    JWT_SECRET_KEY: str = "rag-secret-key-123"
+    JWT_ALGORITHM: str = "HS256"
+
+    # token过期时间（分钟）
+    JWT_EXPIRE_MINUTES: int = 60
+
+    class Config:
+        env_file = ".env"
